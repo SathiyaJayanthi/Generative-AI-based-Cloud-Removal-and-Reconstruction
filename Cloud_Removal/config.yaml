@@ -1,0 +1,30 @@
+data:
+  cloudy_dir: data/liss4_cloudy
+  clear_dir: data/liss4_clear
+  sar_dir: data/sentinel1_sar
+  s2_dir: data/sentinel2_optical
+  masks_dir: data/cloud_masks
+  output_dir: output
+
+train:
+  image_size: 256
+  batch_size: 4
+  epochs: 20
+  lr: 0.0001
+  num_workers: 2
+  val_split: 0.2
+
+model:
+  name: baseline_unet
+  in_channels: 3
+  out_channels: 3
+  base_channels: 64
+
+inference:
+  device: cpu
+  threshold: 0.5
+  save_uncertainty: true
+
+api:
+  host: 0.0.0.0
+  port: 8000
